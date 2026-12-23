@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Wordless comedy: a proud cat, an overturned flowerpot, zero remorse."""
+"""Wordless comedy: a proud cat, an overturned flowerpot, zero remorse.
+
+The joke is told purely through the scene: a crooked halo, a muddy paw,
+and a trail of pawprints leading straight to the very innocent suspect.
+"""
 import math
 import os
 import random
@@ -43,6 +47,7 @@ def curve(p0, p1, p2, fill=INK, width=10, n=40):
     return pts
 
 
+# Leaf/fish silhouette helper: a pointed oval built from two sine arcs.
 def leaf(cx, cy, length, width, angle_deg, fill):
     a = math.radians(angle_deg)
     pts = []
@@ -285,6 +290,7 @@ for cx, cy, r in [(1210, 1120, 34), (1310, 1045, 26), (1420, 1090, 30),
                   (1150, 1210, 22)]:
     ell(cx, cy, r, r * 0.72, (255, 250, 238, 150))
 
+# Drawn at 2x, then downscaled so outlines and whiskers stay smooth.
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 img.resize((1024, 1024), Image.LANCZOS).save(OUT, optimize=True)
 print("wrote", OUT)
